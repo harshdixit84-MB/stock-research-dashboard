@@ -173,20 +173,26 @@ $("exportBtn").onclick=async()=>{let rows=await all(),blob=new Blob([JSON.string
 $("importBtn").onclick=()=>$("fileInput").click();
 $("fileInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.companies))throw Error("Invalid backup file");if(!confirm("Import "+data.companies.length+" records? Matching IDs will be replaced."))return;for(let x of data.companies)await put(x);alert("Import complete.");render()}catch(err){alert("Could not import: "+err.message)}e.target.value=""};
 (async()=>{db=await openDB();let rows=await all();if(!rows.length){for(let x of seed)await put(x)}
-// Apply the latest centrally versioned research record without disturbing other locally saved companies.
-try {
- const response=await fetch("./data/shardacropchem-2026-12-11.json",{cache:"no-store"});
- if(response.ok){
-  const fresh=await response.json();
-  const existing=(await all()).find(x=>x.id===fresh.id);
-  if(!existing){await put(fresh)}
-  else if(existing.researchVersion!==fresh.researchVersion){
-   const preserved={...existing};
-   Object.assign(preserved,fresh);
-   await put(preserved);
+// Load centrally versioned complete research records. Existing local copies are
+// upgraded when the published researchVersion changes; unrelated companies remain untouched.
+for (const path of [
+ "./data/shardacropchem-2026-12-11.json",
+ "./data/suzlon-2026-12-11.json"
+]) {
+ try {
+  const response=await fetch(path,{cache:"no-store"});
+  if(response.ok){
+   const fresh=await response.json();
+   const existing=(await all()).find(x=>x.id===fresh.id);
+   if(!existing){await put(fresh)}
+   else if(existing.researchVersion!==fresh.researchVersion){
+    const preserved={...existing};
+    Object.assign(preserved,fresh);
+    await put(preserved);
+   }
   }
- }
-}catch(err){console.warn("Latest Sharda research update could not be loaded:",err)}
+ }catch(err){console.warn("Could not load research record:",path,err)}
+}
 selectedId=(await all())[0]?.id||null;await render()})().catch(e=>{document.querySelector(".wrap").innerHTML="<p>Could not initialise local database: "+esc(e.message)+"</p>"});
 </script>
 </body></html>
