@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11",
+  "reports": [
+    {
+      "id": "sharda",
+      "name": "Sharda Cropchem",
+      "symbol": "SHARDACROP",
+      "researchVersion": "2026-12-11-v1",
+      "path": "data/shardacropchem-2026-12-11.json",
+      "status": "Update pending",
+      "score": 78
+    },
+    {
+      "id": "suzlon",
+      "name": "Suzlon Energy",
+      "symbol": "SUZLON",
+      "researchVersion": "2026-12-11-v1",
+      "path": "data/suzlon-2026-12-11.json",
+      "status": "Completed",
+      "score": 76
+    }
+  ]
+}
