@@ -80,7 +80,7 @@ input,select,textarea{font-size:16px}
 <aside class="panel"><h3>Research library <span class="muted small" id="shown"></span></h3><div class="stocklist" id="stockList"></div></aside>
 <main class="panel" id="detail"><div class="empty">Select a company to open its research record.</div></main>
 </div>
-<p class="muted small" style="margin:14px 3px">Local-first demo: records are saved in this browser on this device. Export a JSON backup regularly to preserve or transfer your library. This app does not sync automatically with ChatGPT or another device.</p>
+<p class="muted small" style="margin:14px 3px">Shared research library: completed reports published in this GitHub repository load automatically on every device. Your manual edits and quarterly notes remain local to this browser; use Export / Import backup to transfer those edits. New ChatGPT research can be published to the central library without paid hosting.</p>
 </div>
 <script>
 const METHODOLOGY=[
@@ -150,7 +150,7 @@ let tabs=["overview","report","financials","scores","quarterly","methodology","e
 let tabbar='<div class="tabs">'+tabs.map(t=>`<button class="tab ${activeTab===t?"active":""}" data-tab="${t}">${({overview:"Overview",report:"Full report",financials:"Financials",scores:"Score history",quarterly:"Quarterly updates",methodology:"100-point methodology",edit:"Edit record"})[t]}</button>`).join("")+'</div>';
 let body="";
 if(activeTab==="overview"){body=`<p>${esc(x.summary||"No summary recorded.")}</p>${x.score==null?'<div class="notice">No completed research score is available. This company is not yet a completed report.</div>':""}<div class="actions" style="margin:12px 0"><button class="btn" id="startResearch">Start / Continue Research in ChatGPT</button><button class="btn secondary" id="quarterlyRefresh">Quarterly Refresh in ChatGPT</button><button class="btn secondary" id="completeReport">Mark Report Complete</button><button class="btn danger" id="deleteReport">Delete Report Only</button></div><div class="grid3"><div class="mini"><small class="muted">Verdict</small><strong style="font-size:16px">${esc(x.verdict||"Pending")}</strong></div><div class="mini"><small class="muted">Research date</small><strong style="font-size:16px">${esc(x.date||"—")}</strong></div><div class="mini"><small class="muted">Quarterly entries</small><strong>${(x.updates||[]).length}</strong></div></div><h3 style="margin-top:18px">Key risks to monitor</h3><ul>${(x.risks||[]).map(r=>`<li>${esc(r)}</li>`).join("")||"<li>Not yet recorded.</li>"}</ul><div class="notice">Record provenance: recovered summary data is distinguished from a full original report. Add source links and complete text in the Edit record tab.</div>`}
-if(activeTab==="report"){body=`<h3>Complete research report</h3><div style="white-space:pre-wrap;line-height:1.65">${esc(x.report||"No report text saved yet.")}</div><div class="notice">Where only a prior score or summary was recovered, this is a summary record—not a reconstructed full report.</div>`}
+if(activeTab==="report"){body=`<h3>Complete research report</h3><div style="white-space:pre-wrap;line-height:1.65">${esc(x.report||"No report text saved yet.")}</div>${(x.report||"").length<1200?`<div class="notice">This record contains a recovered summary or partial report, not a complete original research report.</div>`:`<div class="mini small">Full report record · ${esc(x.researchVersion||"Local record")} · ${((x.report||"").length).toLocaleString()} characters</div>`}` }
 if(activeTab==="financials"){body=`<h3>Saved financial data</h3>${(x.financials||[]).length?`<table class="table"><thead><tr><th>Metric</th><th>Value</th><th>Context</th></tr></thead><tbody>${x.financials.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"<p class='muted'>No financial figures were recovered for this record. Add them in Edit record.</p>"}`}
 if(activeTab==="scores"){body=`<h3>100-point score breakdown</h3>${x.scoreBreakdown?`<table class="table"><thead><tr><th>Category</th><th>Score</th><th>Maximum</th></tr></thead><tbody>${METHODOLOGY.map((m,i)=>`<tr><td>${m[0]}</td><td><b>${x.scoreBreakdown[i]}</b></td><td>${m[1]}</td></tr>`).join("")}</tbody></table><p><b>Total: ${x.score}/100</b></p>`:`<div class="notice">The total score (${fmtScore(x.score)}) was recovered, but the original category-by-category breakdown was not. Enter the original breakdown when available.</div>`}<h3 style="margin-top:18px">Score history</h3><table class="table"><thead><tr><th>Date</th><th>Score</th><th>Verdict</th></tr></thead><tbody>${(x.scoreHistory||[{date:x.date,score:x.score,verdict:x.verdict}]).map(h=>`<tr><td>${esc(h.date||"—")}</td><td>${fmtScore(h.score)}</td><td>${esc(h.verdict||"—")}</td></tr>`).join("")}</tbody></table>`}
 if(activeTab==="quarterly"){body=`<h3>Quarterly updates and research events</h3><div class="notice">After each results announcement, open ChatGPT with your saved report, score history and previous quarter notes already included in the prompt. Review the prompt and press Send in ChatGPT. Then save the updated report in Edit record.</div><div class="actions" style="margin:12px 0"><button class="btn" id="quarterlyRefreshTab">Open ChatGPT for Quarterly Refresh</button></div><div class="field"><label>Update date</label><input id="updDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Title</label><input id="updTitle" placeholder="e.g. Q3 FY27 results"></div><div class="field"><label>Update notes</label><textarea id="updNote" placeholder="Revenue, EBITDA, PAT, margins, cash flow, management commentary, changes in thesis…"></textarea></div><button class="btn" id="saveUpdate">Save quarterly update</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div>${(x.updates||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(u=>`<div class="mini" style="margin-bottom:9px"><b>${esc(u.title)}</b><div class="muted small">${esc(u.date)}</div><p style="margin-bottom:0;white-space:pre-wrap">${esc(u.note)}</p></div>`).join("")||"<p class='muted'>No quarterly updates yet.</p>"}</div>`}
@@ -173,26 +173,27 @@ $("exportBtn").onclick=async()=>{let rows=await all(),blob=new Blob([JSON.string
 $("importBtn").onclick=()=>$("fileInput").click();
 $("fileInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.companies))throw Error("Invalid backup file");if(!confirm("Import "+data.companies.length+" records? Matching IDs will be replaced."))return;for(let x of data.companies)await put(x);alert("Import complete.");render()}catch(err){alert("Could not import: "+err.message)}e.target.value=""};
 (async()=>{db=await openDB();let rows=await all();if(!rows.length){for(let x of seed)await put(x)}
-// Load centrally versioned complete research records. Existing local copies are
-// upgraded when the published researchVersion changes; unrelated companies remain untouched.
-for (const path of [
- "./data/shardacropchem-2026-12-11.json",
- "./data/suzlon-2026-12-11.json"
-]) {
- try {
-  const response=await fetch(path,{cache:"no-store"});
-  if(response.ok){
-   const fresh=await response.json();
-   const existing=(await all()).find(x=>x.id===fresh.id);
-   if(!existing){await put(fresh)}
-   else if(existing.researchVersion!==fresh.researchVersion){
-    const preserved={...existing};
-    Object.assign(preserved,fresh);
-    await put(preserved);
-   }
+// Sync all centrally published reports listed in data/index.json.
+// GitHub Pages is the shared source of truth for completed research; browser-only
+// notes/edits remain local unless exported. Each new report is added to this manifest.
+try {
+ const manifestResponse=await fetch("./data/index.json",{cache:"no-store"});
+ if(manifestResponse.ok){
+  const manifest=await manifestResponse.json();
+  for(const entry of (manifest.reports||[])){
+   try{
+    const response=await fetch("./"+entry.path,{cache:"no-store"});
+    if(!response.ok)continue;
+    const fresh=await response.json();
+    const existing=(await all()).find(x=>x.id===fresh.id);
+    if(!existing){await put(fresh)}
+    else if(existing.researchVersion!==fresh.researchVersion){
+     await put({...existing,...fresh});
+    }
+   }catch(err){console.warn("Could not sync research record:",entry.path,err)}
   }
- }catch(err){console.warn("Could not load research record:",path,err)}
-}
+ }
+}catch(err){console.warn("Central research library is not reachable; showing browser records.",err)}
 selectedId=(await all())[0]?.id||null;await render()})().catch(e=>{document.querySelector(".wrap").innerHTML="<p>Could not initialise local database: "+esc(e.message)+"</p>"});
 </script>
 </body></html>
