@@ -1,0 +1,27 @@
+{
+  "id": "saksoft",
+  "researchVersion": "2026-12-12-archive-v1",
+  "name": "Saksoft",
+  "symbol": "SAKSOFT",
+  "sector": "IT Services",
+  "status": "Summary only",
+  "score": 71,
+  "verdict": "Watchlist",
+  "date": "2026-12-06",
+  "scoreBreakdown": null,
+  "summary": "Prior context confirms a completed report and 71/100 Watchlist verdict. Detailed report, category scores, financial metrics and sources were not recovered.",
+  "financials": [],
+  "risks": [
+    "Detailed report risks were not recovered; do not infer them."
+  ],
+  "updates": [
+    {
+      "date": "2026-12-06",
+      "title": "Prior research record recovered",
+      "note": "71/100, Watchlist. Full report content unavailable in recovered context."
+    }
+  ],
+  "report": "SUMMARY-ONLY RECORD — NOT A COMPLETE REPORT\n\nPrior context confirms Saksoft was researched and scored 71/100, with a Watchlist verdict, dated 6 December 2026.\n\nDetailed category scores, financial metrics, valuation, business analysis, risk assessment and source references were not recovered. No missing details have been invented. Re-run the complete 100-point research to create a verifiable report.",
+  "sourceUrls": [],
+  "reportIntegrity": "Score/verdict summary only; full report not recovered."
+}
