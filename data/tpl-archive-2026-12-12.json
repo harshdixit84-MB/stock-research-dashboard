@@ -1,0 +1,76 @@
+{
+  "id": "tpl",
+  "researchVersion": "2026-12-12-archive-v1",
+  "name": "TPL Plastech",
+  "symbol": "TPLPLASTEH",
+  "sector": "Industrial Packaging",
+  "status": "Summary only",
+  "score": 73,
+  "verdict": "Watchlist",
+  "date": "2026-11-28",
+  "scoreBreakdown": [
+    17,
+    11,
+    10,
+    12,
+    7,
+    6,
+    3,
+    7
+  ],
+  "summary": "Recovered report extract dated 28 Nov 2026. Category scores and selected financial/risk findings available; original full narrative and source URLs were not recovered.",
+  "financials": [
+    [
+      "FY26 sales",
+      "₹423 Cr",
+      "Consolidated, rounded"
+    ],
+    [
+      "FY26 PAT",
+      "₹29 Cr",
+      "Consolidated, rounded"
+    ],
+    [
+      "FY26 ROCE",
+      "22%",
+      "Prior report"
+    ],
+    [
+      "Debt/equity",
+      "0.10x",
+      "Prior report"
+    ],
+    [
+      "H1 FY27 revenue growth",
+      "+38.8%",
+      "YoY"
+    ],
+    [
+      "H1 FY27 EBITDA growth",
+      "+15.6%",
+      "YoY"
+    ],
+    [
+      "H1 FY27 EBITDA margin",
+      "9.2%",
+      "Down from 11.1%"
+    ]
+  ],
+  "risks": [
+    "H1 FY27 EBITDA margin compression",
+    "Proposed merger with Time Technoplast was pending at report date; status needs fresh verification",
+    "CEO transition and execution risk",
+    "Plastic raw material and competition",
+    "Working-capital requirements"
+  ],
+  "updates": [
+    {
+      "date": "2026-11-28",
+      "title": "Prior report extract recovered",
+      "note": "73/100, Watchlist. Historical merger status must be refreshed."
+    }
+  ],
+  "report": "RECOVERED REPORT EXTRACT — NOT THE COMPLETE ORIGINAL REPORT\n\nTPL Plastech report dated 28 November 2026: 73/100, Watchlist. Category scores: Product demand 17/20; Industry growth 11/15; Competitive advantage 10/15; Financial growth quality 12/15; Innovation 7/10; Market share 6/10; Management 3/5; Valuation 7/10.\n\nSelected figures recovered: FY26 sales ₹423 Cr, PAT ₹29 Cr, ROCE 22%, debt/equity 0.10x. H1 FY27 revenue grew 38.8% YoY and EBITDA grew 15.6%; EBITDA margin declined from 11.1% to 9.2%.\n\nPositives recorded: durable industrial packaging demand, IBC expansion and low leverage. Risks recorded: margin compression, plastic competition, working capital, proposed merger with Time Technoplast and CEO transition.\n\nIntegrity note: The original full narrative and source URLs were not recoverable in this archive operation. Merger status above is historical and must be checked against current exchange/company disclosures. Treat this as a report extract, not a fresh investment recommendation.",
+  "sourceUrls": [],
+  "reportIntegrity": "Recovered extract; original complete text and URLs unavailable."
+}
