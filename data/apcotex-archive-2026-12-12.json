@@ -1,0 +1,59 @@
+{
+  "id": "apcotex",
+  "researchVersion": "2026-12-12-archive-v1",
+  "name": "Apcotex Industries",
+  "symbol": "APCOTEXIND",
+  "sector": "Specialty Chemicals",
+  "status": "Summary only",
+  "score": 77,
+  "verdict": "Buy Candidate",
+  "date": "2026-12-06",
+  "scoreBreakdown": [
+    18,
+    12,
+    11,
+    11,
+    8,
+    6,
+    4,
+    7
+  ],
+  "summary": "Recovered report extract. Prior context confirms a full report dated 6 Dec 2026, score 77/100 and Buy Candidate verdict. The original full narrative and source URLs were not recoverable in this archive operation.",
+  "financials": [
+    [
+      "H1 FY27 revenue",
+      "₹1,024.6 Cr",
+      "+43.8% YoY"
+    ],
+    [
+      "H1 FY27 EBITDA",
+      "₹175.4 Cr",
+      "+121.2% YoY"
+    ],
+    [
+      "H1 FY27 PAT",
+      "₹113.8 Cr",
+      "+155.7% YoY"
+    ],
+    [
+      "FY26 operating cash flow",
+      "₹203.4 Cr",
+      "Positive"
+    ]
+  ],
+  "risks": [
+    "Nitrile oversupply and butadiene price volatility",
+    "Quarterly EBITDA margin volatility (Q2 margin 11.69% vs Q1 22.28%)",
+    "Valia capex execution and working-capital requirements"
+  ],
+  "updates": [
+    {
+      "date": "2026-12-06",
+      "title": "Prior report recorded",
+      "note": "77/100, Buy Candidate. Valia capex approximately ₹210 Cr; net-cash position noted in prior report."
+    }
+  ],
+  "report": "RECOVERED REPORT EXTRACT — NOT THE COMPLETE ORIGINAL REPORT\n\nApcotex Industries was researched on 6 December 2026. Category scores: Product demand 18/20; Industry growth 12/15; Competitive advantage 11/15; Financial growth quality 11/15; Innovation and expansion 8/10; Market share 6/10; Management quality 4/5; Valuation 7/10. Total 77/100. Prior verdict: Buy Candidate.\n\nKey positives recorded: broad specialty latex and synthetic rubber applications, strong H1 FY27 growth, net-cash position and capacity expansion. Financial figures recovered: H1 FY27 revenue ₹1,024.6 Cr (+43.8% YoY), EBITDA ₹175.4 Cr (+121.2%), PAT ₹113.8 Cr (+155.7%); FY26 operating cash flow ₹203.4 Cr. Valia capex was noted at approximately ₹210 Cr.\n\nRisks recorded: nitrile oversupply, butadiene input costs, quarterly margin volatility (Q2 FY27 EBITDA margin 11.69% vs Q1 22.28%), capex execution and working capital.\n\nIntegrity note: The earlier conversation context confirms a fuller report and valuation reference (₹486.45 share price / 14.7x P/E), but the full original narrative and primary-source URLs were not recoverable here. This archive entry must not be treated as a complete source-verified report. Refresh valuation and source links before relying on it.",
+  "sourceUrls": [],
+  "reportIntegrity": "Recovered extract; original complete text and URLs unavailable."
+}
