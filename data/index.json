@@ -1,15 +1,60 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "reports": [
+    {
+      "id": "apcotex",
+      "name": "Apcotex Industries",
+      "symbol": "APCOTEXIND",
+      "researchVersion": "2026-12-12-archive-v1",
+      "path": "data/apcotex-archive-2026-12-12.json",
+      "status": "Summary only",
+      "score": 77
+    },
     {
       "id": "sharda",
       "name": "Sharda Cropchem",
       "symbol": "SHARDACROP",
-      "researchVersion": "2026-12-11-v1",
+      "researchVersion": "2026-12-11-v4",
       "path": "data/shardacropchem-2026-12-11.json",
-      "status": "Update pending",
-      "score": 78
+      "status": "Completed",
+      "score": 75
+    },
+    {
+      "id": "dynamic",
+      "name": "Dynamic Cables",
+      "symbol": "DYCL",
+      "researchVersion": "2026-12-12-archive-v1",
+      "path": "data/dynamic-archive-2026-12-12.json",
+      "status": "Summary only",
+      "score": 74
+    },
+    {
+      "id": "tpl",
+      "name": "TPL Plastech",
+      "symbol": "TPLPLASTEH",
+      "researchVersion": "2026-12-12-archive-v1",
+      "path": "data/tpl-archive-2026-12-12.json",
+      "status": "Summary only",
+      "score": 73
+    },
+    {
+      "id": "saksoft",
+      "name": "Saksoft",
+      "symbol": "SAKSOFT",
+      "researchVersion": "2026-12-12-archive-v1",
+      "path": "data/saksoft-archive-2026-12-12.json",
+      "status": "Summary only",
+      "score": 71
+    },
+    {
+      "id": "jeena",
+      "name": "Jeena Sikho Lifecare",
+      "symbol": "JSLL",
+      "researchVersion": "2026-12-12-archive-v1",
+      "path": "data/jeena-archive-2026-12-12.json",
+      "status": "Summary only",
+      "score": 69
     },
     {
       "id": "suzlon",
