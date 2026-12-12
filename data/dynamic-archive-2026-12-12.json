@@ -1,0 +1,27 @@
+{
+  "id": "dynamic",
+  "researchVersion": "2026-12-12-archive-v1",
+  "name": "Dynamic Cables",
+  "symbol": "DYCL",
+  "sector": "Cables and Conductors",
+  "status": "Summary only",
+  "score": 74,
+  "verdict": "Buy Candidate / Watchlist",
+  "date": "2026-12-07",
+  "scoreBreakdown": null,
+  "summary": "Only prior score/verdict and completion confirmation recovered. Full report text, category split, financial metrics and source references are unavailable.",
+  "financials": [],
+  "risks": [
+    "Detailed report risks were not recovered; do not infer them."
+  ],
+  "updates": [
+    {
+      "date": "2026-12-07",
+      "title": "Prior research record recovered",
+      "note": "74/100. Prior verdict was recorded ambiguously as Buy Candidate / Watchlist."
+    }
+  ],
+  "report": "SUMMARY-ONLY RECORD — NOT A COMPLETE REPORT\n\nPrior conversation context confirms that Dynamic Cables was researched around 7 December 2026, with a score of 74/100. The recorded verdict is ambiguous: “Buy Candidate / Watchlist”.\n\nThe full report text, category-wise score breakdown, financial metrics, valuation, risks and source references were not recovered. No missing details have been inferred. Re-run the complete 100-point research to create a verifiable report.",
+  "sourceUrls": [],
+  "reportIntegrity": "Score/verdict summary only; full report not recovered."
+}
