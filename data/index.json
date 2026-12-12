@@ -64,6 +64,15 @@
       "path": "data/suzlon-2026-12-11.json",
       "status": "Completed",
       "score": 76
+    },
+    {
+      "id": "kamdhenu-ventures",
+      "name": "Kamdhenu Ventures",
+      "symbol": "KAMOPAINTS",
+      "researchVersion": "2026-12-12-v1",
+      "path": "data/kamdhenu-ventures-2026-12-12.json",
+      "status": "Completed",
+      "score": 52
     }
   ]
 }
