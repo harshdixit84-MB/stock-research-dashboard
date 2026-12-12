@@ -1,0 +1,76 @@
+{
+  "id": "jeena",
+  "researchVersion": "2026-12-12-archive-v1",
+  "name": "Jeena Sikho Lifecare",
+  "symbol": "JSLL",
+  "sector": "Healthcare / Ayurveda",
+  "status": "Summary only",
+  "score": 69,
+  "verdict": "Watchlist",
+  "date": "2026-11-28",
+  "scoreBreakdown": [
+    17,
+    12,
+    9,
+    11,
+    6,
+    5,
+    3,
+    6
+  ],
+  "summary": "Recovered report extract dated 28 Nov 2026. Category scores and selected financial/risk findings available; original full narrative and source URLs were not recovered.",
+  "financials": [
+    [
+      "FY26 revenue",
+      "₹801.35 Cr",
+      "Consolidated"
+    ],
+    [
+      "FY26 EBITDA",
+      "₹349.63 Cr",
+      "Consolidated"
+    ],
+    [
+      "FY26 PAT",
+      "₹222.18 Cr",
+      "Consolidated"
+    ],
+    [
+      "FY26 ROCE",
+      "52.25%",
+      "Company reported"
+    ],
+    [
+      "Q2 FY27 revenue growth",
+      "+23.9%",
+      "YoY"
+    ],
+    [
+      "Q2 FY27 EBITDA",
+      "₹72.02 Cr",
+      "-21.8% YoY"
+    ],
+    [
+      "Q2 FY27 PAT",
+      "₹36.34 Cr",
+      "-38.2% YoY"
+    ]
+  ],
+  "risks": [
+    "Q2 FY27 EBITDA and PAT fell despite revenue growth",
+    "Third-party manufacturing and franchise-run delivery",
+    "Clinical evidence and product-quality validation",
+    "Regulatory compliance",
+    "Related-party transactions and governance oversight"
+  ],
+  "updates": [
+    {
+      "date": "2026-11-28",
+      "title": "Prior report extract recovered",
+      "note": "69/100, Watchlist. Historic growth strong; Q2 FY27 profitability deteriorated."
+    }
+  ],
+  "report": "RECOVERED REPORT EXTRACT — NOT THE COMPLETE ORIGINAL REPORT\n\nJeena Sikho Lifecare report dated 28 November 2026: 69/100, Watchlist. Category scores: Product demand 17/20; Industry growth 12/15; Competitive advantage 9/15; Financial growth quality 11/15; Innovation 6/10; Market share 5/10; Management 3/5; Valuation 6/10.\n\nSelected FY26 figures: revenue ₹801.35 Cr, EBITDA ₹349.63 Cr, PAT ₹222.18 Cr, ROCE 52.25%. Q2 FY27 revenue grew 23.9%, while EBITDA declined 21.8% to ₹72.02 Cr and PAT declined 38.2% to ₹36.34 Cr.\n\nRisks recorded: third-party manufacturing, franchise-run delivery, clinical evidence and product-quality validation, regulatory compliance, related-party transactions and margin deterioration.\n\nIntegrity note: The original full narrative and source URLs were not recoverable in this archive operation. Treat this as a report extract, not a fresh investment recommendation.",
+  "sourceUrls": [],
+  "reportIntegrity": "Recovered extract; original complete text and URLs unavailable."
+}
